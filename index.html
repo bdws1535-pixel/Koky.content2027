@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية 2027 لكوكي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #050002;
+        }
+
+        /* ====== الشاشات ====== */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .screen.active {
+            display: flex;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ====== الشاشة 1: البداية (أسود دارك وبرجندي) ====== */
+        #screen1 {
+            background: radial-gradient(circle at center, #3b0a18 0%, #140207 60%, #050002 100%);
+        }
+
+        #rain-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-box {
+            background: rgba(20, 2, 7, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(190, 40, 85, 0.45);
+            border-radius: 25px;
+            padding: 35px 25px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(139, 10, 45, 0.55);
+            z-index: 3;
+            position: relative;
+        }
+
+        .hero-title {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            text-shadow: 0 0 15px rgba(255, 77, 136, 0.6);
+        }
+
+        .prank-msg {
+            color: #ff99bb;
+            font-size: 1.05rem;
+            font-weight: 700;
+            min-height: 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s;
+            outline: none;
+        }
+
+        .btn-agree {
+            background: linear-gradient(135deg, #b81d4a, #6e0d28);
+            color: white;
+            box-shadow: 0 4px 18px rgba(184, 29, 74, 0.5);
+        }
+
+        .btn-agree:hover {
+            transform: scale(1.06);
+            box-shadow: 0 6px 25px rgba(255, 51, 119, 0.7);
+        }
+
+        .btn-disagree {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffd1e0;
+            border: 1px solid rgba(255, 153, 187, 0.4);
+        }
+
+        .btn-disagree:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* ====== الشاشة 2: الأسئلة (بيبي بينك غامق) ====== */
+        #screen2 {
+            background: linear-gradient(135deg, #a83c63 0%, #6e1f3d 50%, #470f25 100%);
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 200, 220, 0.35);
+            border-radius: 28px;
+            padding: 35px 25px;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            color: #fff;
+        }
+
+        .condition-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffe3ed;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #ffccd9;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px #ffccd9;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 28px;
+            line-height: 1.5;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-btn {
+            background: #ffe3ed;
+            color: #6e1f3d;
+            width: 45%;
+            min-width: 130px;
+        }
+
+        .quiz-btn:hover {
+            background: #ffffff;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .quiz-btn-single {
+            width: 85%;
+            background: linear-gradient(135deg, #ff7aa8, #d62d6b);
+            color: #fff;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 25px rgba(214, 45, 107, 0.6);
+        }
+
+        /* ====== الشاشة 3: صفحة الهدية (أسود غامق + بينك غامق + ورد + بحبك يكوكي) ====== */
+        #screen3 {
+            background: radial-gradient(circle at center, #1c050e 0%, #0a0105 60%, #000000 100%);
+            overflow-y: auto;
+            display: none;
+            justify-content: flex-start;
+            padding: 35px 15px 60px;
+        }
+
+        #screen3.active {
+            display: flex;
+        }
+
+        .bg-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            font-size: clamp(3rem, 12vw, 7.5rem);
+            font-weight: 900;
+            color: rgba(214, 45, 107, 0.08);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+            animation: pulseText 4s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(214, 45, 107, 0.2);
+        }
+
+        @keyframes pulseText {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); opacity: 0.7; }
+            50% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.08); opacity: 1; }
+        }
+
+        #roses-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .falling-rose {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 51, 119, 0.6));
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .gift-card {
+            position: relative;
+            z-index: 3;
+            background: rgba(12, 2, 7, 0.84);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(214, 45, 107, 0.55);
+            border-radius: 30px;
+            padding: 35px 22px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 0 50px rgba(214, 45, 107, 0.3), inset 0 0 25px rgba(214, 45, 107, 0.1);
+            margin: 0 auto;
+        }
+
+        .gift-header {
+            color: #ff4d88;
+            font-size: 1.7rem;
+            font-weight: 900;
+            margin-bottom: 22px;
+            text-shadow: 0 0 20px rgba(255, 77, 136, 0.7);
+            animation: glow 2.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(214, 45, 107, 0.5); }
+            to { text-shadow: 0 0 25px rgba(255, 102, 163, 0.95); }
+        }
+
+        .message-body {
+            color: #c93b70; /* بينك غامق */
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 2;
+            text-align: right;
+            min-height: 200px;
+            white-space: pre-line;
+            text-shadow: 0 0 6px rgba(201, 59, 112, 0.2);
+        }
+
+        .signature {
+            margin-top: 28px;
+            color: #ff85b3;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .signature.show {
+            opacity: 1;
+        }
+
+        .sound-toggle {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(214, 45, 107, 0.25);
+            border: 1px solid rgba(214, 45, 107, 0.5);
+            color: #ff99bb;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 10;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية مطر 2027 للشاشة الأولى -->
+    <canvas id="rain-canvas"></canvas>
+
+    <!-- الشاشة الأولى: الواجهة -->
+    <div id="screen1" class="screen active">
+        <div class="hero-box">
+            <h1 class="hero-title">جالك انهارده هديه من حبيبك<br>هل هتقدري تقبليها؟؟</h1>
+            <p id="prankMsg" class="prank-msg"></p>
+            <div class="btn-group">
+                <button id="btnAgree" class="btn btn-agree" onclick="handleAgree()">موافقة ❤️</button>
+                <button id="btnDisagree" class="btn btn-disagree" onclick="handleDisagree()">مش موافقة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشاشة الثانية: الأسئلة -->
+    <div id="screen2" class="screen">
+        <div class="quiz-card">
+            <div class="condition-badge">شرط الهديه تجاوبي الأول 😉</div>
+            <div class="progress-dots">
+                <div class="dot active" id="dot0"></div>
+                <div class="dot" id="dot1"></div>
+                <div class="dot" id="dot2"></div>
+                <div class="dot" id="dot3"></div>
+            </div>
+            <h2 id="questionText" class="question-text"></h2>
+            <div id="quizButtons" class="btn-group"></div>
+        </div>
+    </div>
+
+    <!-- الشاشة الثالثة: صفحة الهدية -->
+    <div id="screen3" class="screen">
+        <div class="bg-watermark">بحبك يكوكي ❤️</div>
+        <div id="roses-container"></div>
+
+        <div class="gift-card">
+            <div class="gift-header">1/1/2027 💖</div>
+            <div id="messageBody" class="message-body"></div>
+            <div id="signature" class="signature">— بحبك يكوكي، سيف ❤️</div>
+        </div>
+    </div>
+
+    <!-- الأغنية مخفية وتشتغل تلقائي -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button id="soundToggle" class="sound-toggle" onclick="toggleSound()" title="تشغيل/كتم الصوت">🔊</button>
+
+    <script>
+        /* ====== 1. أنيميشن مطر 2027 ====== */
+        const canvas = document.getElementById('rain-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const dropText = "2027";
+        const fontSize = 20;
+        const columns = Math.floor(canvas.width / 55);
+        const drops = Array(columns).fill(0).map(() => Math.random() * -50);
+        let rainActive = true;
+
+        function drawRain() {
+            if (!rainActive) return;
+            ctx.fillStyle = "rgba(10, 1, 5, 0.12)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = `900 ${fontSize}px Cairo, sans-serif`;
+
+            for (let i = 0; i < drops.length; i++) {
+                ctx.fillStyle = i % 3 === 0 ? "#ff4d88" : (i % 2 === 0 ? "#b81d4a" : "#ff99bb");
+                const x = i * 55 + 15;
+                const y = drops[i] * 30;
+                ctx.fillText(dropText, x, y);
+
+                if (y > canvas.height && Math.random() > 0.96) {
+                    drops[i] = 0;
+                }
+                drops[i] += 0.35 + (i % 3) * 0.1;
+            }
+            requestAnimationFrame(drawRain);
+        }
+        drawRain();
+
+        /* ====== 2. مقلب الأزرار ====== */
+        let step = 0;
+        const prankMsg = document.getElementById('prankMsg');
+        const btnAgree = document.getElementById('btnAgree');
+
+        function handleAgree() {
+            if (step === 0) {
+                step = 1;
+                prankMsg.textContent = "ضحكت عليكي دوسي علي مش موافقه";
+                btnAgree.style.transform = "translate(-18px, -10px) rotate(-6deg)";
+                setTimeout(() => { btnAgree.style.transform = "translate(0, 0)"; }, 350);
+            } else if (step === 2) {
+                openQuizScreen();
+            } else {
+                prankMsg.textContent = "لا لا دوسي علي مش موافقه الأول 😉";
+            }
+        }
+
+        function handleDisagree() {
+            if (step === 1 || step === 0) {
+                step = 2;
+                prankMsg.textContent = "ضحكت عليكي تاني ههه دوسي علي موافقه";
+            } else if (step === 2) {
+                prankMsg.textContent = "دوسي علي موافقه يا كوكي بقى ❤️";
+            }
+        }
+
+        /* ====== 3. الأسئلة ====== */
+        const questions = [
+            {
+                text: "بتحبي سيف؟",
+                buttons: ["اه", "اه"]
+            },
+            {
+                text: "اي اكتر حاجه فرحانه انها ف حياتك؟",
+                buttons: ["سيف", "سيف"]
+            },
+            {
+                text: "مبسوطه اننا داخلين سوا السنه الجديده؟",
+                buttons: ["اه", "اه"]
+            },
+            {
+                text: "ده مش سؤال بس حبيت اقولك بحبك",
+                buttons: ["يلا نشوف الهديه"],
+                single: true
+            }
+        ];
+
+        let currentQ = 0;
+
+        function openQuizScreen() {
+            rainActive = false;
+            canvas.style.display = "none";
+            document.getElementById('screen1').classList.remove('active');
+            document.getElementById('screen2').classList.add('active');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('questionText').textContent = q.text;
+            const btnsContainer = document.getElementById('quizButtons');
+            btnsContainer.innerHTML = "";
+
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentQ);
+            });
+
+            q.buttons.forEach(label => {
+                const b = document.createElement('button');
+                b.className = q.single ? "btn quiz-btn-single" : "btn quiz-btn";
+                b.textContent = label;
+                b.onclick = () => {
+                    if (currentQ < questions.length - 1) {
+                        currentQ++;
+                        renderQuestion();
+                    } else {
+                        openGiftScreen();
+                    }
+                };
+                btnsContainer.appendChild(b);
+            });
+        }
+
+        /* ====== 4. صفحة الهدية + الرسالة الكاملة ====== */
+        const giftMessage = `كده احنا انهارده عدينا حوالي سنتين مع بعض ودي تاني سنه نخشها واحنا ف حياه بعض فعايز اقولك حاجات كتير..
+كل سنه وانتي طيبه يكوكي دي تاني سنه تعدي علينا تقريبا وانا معايا احن واجمل بنت ف الدنيا كلها عاوز اقولك انك بجد اجمل حاجه حصلتلي ف حياتي ومتنماش انها تروح مني فيوم من الايام حرفيا لو فضلت اقولك بحبك قد ايه من هنا لحد مموت حرفيا مش هعرف من اول مره كلمتك فيها وانا حسيت ان هيبقي في بينا حاجات كتير الحب اصلا لا يذكر فيها مش ناسي اي كلمه اتقالت حرفيا وحابب اقولك اني بجد عرفت اختار صح ومكنتش متخيل ان ممكن يجي اليوم الي هحب في حد كده واتعلق بيه للدرجه دي نفسي ادخلك جوه قلبي واخليكي تشوفي مكانتك جوه عامله ازاي السنه الي عدت زي الهوا دي يمكن هتبقي اجمل سنه لينا مع بعض عشان عرفنا فيها حاجات كتير ومرينا باكتر وحبنا ذاد لدرجه محدش يعرف يتخيلها بقيتي امي وبنتي واختي وصحبتي والبت بتاعتي وحببتي اه حببتي ف الاخر عشان انتي مش حببتي بس 
+
+عاوز اقولك اني لما بتخانق معاكي وأفضل ازعق وازعلك ببقي خايف عليكي ومش عاوز حاجه وحشه تحصلك ف بعمل كده انا لغه الخوف عندي الزعيق ربنا مبتليكي بقا 
+ديما شايفنا مختلفين عن كل العلاقات شايف بينا حاجه اكبر حاجه محدش ف سننا والزمن الي احنا فيه ممكن يوصلها حصل بينا عك كتير وبعدنا كتير ورجعنا اكتر جربنا كل حاجه مع بعض 
+
+بحب حنيتك عليا ووقفتك جنبي بحس معاكي احساس عمري مهحسو مع حد تاني عشان ده بقا بتاعك انتي وبس بس انتي اكتر حد لمس قلبي من غير محس كل مره بتكلم معاكي فيها او اسمع صوتك بنسي اي تعب وبنسي اي خناق بينا حرفيا الملجأ بتاعي الي بنسي في اي تعب بحبك عشان وجودك مريح ومطمني ان في حاجه لازم احاول وانجح عشانها خلتيني احبك من غير خوف من حاجه مطمن اني مش هندم اني حبيتك او اتعلقت بيكي حرفيا عمري مهنسي اول مره نشوف بعض فيها وانتي كنتي مصدومه ازاي بس بجد كان يوم تحفه نفسي اعيشو تانى بكل تفاصيلو عشان ده يوم مميز اوي ياهههههه اول مره امسك ايدك فيها ولا الاحساس ساعتها كان عامل ازاي  كان يوم تحفه يكوكي وانا مش عاوز غير اني اعيش في تاني بجدد 
+
+كل احساس معاكي ليه روح لوحده كده بحس وانا باصص فعينك اكني ملكت الدنيا بلي فيها بجد بحب عينك وصوت ضحكتك وتفاصيلك الصغيره الي ممكن انتي متخديش بالك منها او انها فيكي 
+خلتيني افكر ازاي أنجح فحياتي وابني مستقبل لينا ونعيش مرتاحين بعيد عن كل القرف بجد يبختي بيكي لأنك جميله اويي بجد مكنتش متخيل ان ربنا يبعتلي بنتي ف الوقت ده وتبقي انتي عمري مقدر اوصف صوتك ولا ضحكتك حلوه ازاي وبحبها قد اي مش عاوز تزعلي مني ف اي حاجه عملتها علشان آنا بحبك
+
+حابب اقولك اني بجد بحبك و وجودك ف حياتي نعمه متمناش انها تروح مني ف يوم من الايام لاني بجد مقدرش اعيش من غيرك ثانيه بس عاوز اقولك اني بجد يبختي بيكي لأنك جميله اوييي بجددد ومكنش متخيل ان الحب ده كله يطلع مني ليكي بجد عمري مقدر اوصفك او اوصف قد اي ضحكتك حلوه وبحبها اويي  وعاوز اقولك ال حسيته معاكي وال عشته معاكي عمري ماعرف اعمله مع حد تاني ولا هيحصل اصلاا وعاوز اقولك انك بجد وجودك جنبي فارق كتيرر ومهون عليا اكتر وتقريبا دي الحاجه ال مصبراني  وربنا ميحرمنيش منك ابدااا ينور عيني ومش عاوزك تيجي ف يوم تزعلي مني لاني مقدرش علي زعلك اصلا ولو زعلتك بيبقا غصب عني  وربنا يبعد عننا العين ويديمك ليا يحببتي  وعاوز اقولك لو الزمن رجع بيا مليون مره 
+هختارك انتي برضو فكل مره عارفه بقا يكوكي لما بيقولو في حاجات حلوه كده بتيجي مره واحده ف العمر كنت بسمع الجمله دي كتيرر اويي ومش بفهمها 
+ولا بصدقها خالصص بس دلوقتي صدقتها خلاصص عشان انتي الحاجه الحلوه دي ال مستحيل تتكرر تاني عشان مستحيل ابعد عنك اساسا وبجد يكوكي انتي اجمل صدفه حصلت ف حياتي دي كلها جيتي عوضتي حاجات كتيرر وصلحتي حاجات اكترر انتي مبوظتهاش اساسا وعلي فكره انتي مش بس حببتي انتي اختي وصحبتي وكل دنيتي ال عايشها دي اصلا 
+
+روحج قلبي ال بتفهم من غير متكلم وال مطلعه ميتين اهلي بس بحبها برضو😂
+وبجد يكوكي بقيت اعتبرك ضهر وسند وكل حاجه وبجد مصدر الأمان ال بحس بكل حاجه معاهااا وبلجأ ليها ديما 
+استحملتي قرف وحاجات كتير وحشه انتي عملتها وكنتي معايا ف كى حاجه تقريبا
+بجد يكوكي وانا معاكي ببقا مش عاوز اي حاجه تاني كفايه صوت ضحتك ده عندي بالدنيا كلها وال فيهاا حرفياا وربنا يخليكي ليا ينور عيني وتفضلي جنبي كده ومعايا طولل العمرر ونبقا من نصيب بعض يارب
+
+وكمان عاوز اقولك فرحاننن اوييي بجد اني داخل رمضان وانا معايا اجمل بنت ف الدنيا واجمل عوض حرفيا هيبقي اول رمضان لينا مع بعض ومش اخر واحد ان شاء الله ربنا يخليكي ليا يروحيي ويديمك نعمه ف حياتي يارب رمضان داخل علينا اهووو ومش هيبقي علي لساني دعوه غير أن اشوفك مبسوطه 
+وفرحانه ديما ومعايا علطول`;
+
+        function openGiftScreen() {
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.85;
+            music.play().catch(() => {
+                document.getElementById('soundToggle').style.display = "flex";
+            });
+
+            startRoses();
+            typeMessage(giftMessage);
+        }
+
+        function startRoses() {
+            const container = document.getElementById('roses-container');
+            const emojis = ['🌹', '🌸', '💗', '🌷'];
+
+            setInterval(() => {
+                const rose = document.createElement('div');
+                rose.className = 'falling-rose';
+                rose.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                rose.style.left = Math.random() * 100 + 'vw';
+                rose.style.fontSize = (Math.random() * 18 + 16) + 'px';
+                const duration = Math.random() * 4 + 5;
+                rose.style.animationDuration = duration + 's';
+                rose.style.opacity = Math.random() * 0.6 + 0.4;
+
+                container.appendChild(rose);
+                setTimeout(() => rose.remove(), duration * 1000);
+            }, 350);
+        }
+
+        function typeMessage(text) {
+            const target = document.getElementById('messageBody');
+            const screen3 = document.getElementById('screen3');
+            let index = 0;
+            target.textContent = "";
+
+            function typeChar() {
+                if (index < text.length) {
+                    target.textContent += text.charAt(index);
+                    index++;
+                    // تمرير تلقائي ناعم لتحت مع الكتابة عشان تقرأ مرتاحة
+                    if (index % 25 === 0) {
+                        screen3.scrollTop = screen3.scrollHeight;
+                    }
+                    setTimeout(typeChar, 32); // سرعة متوازنة عشان الرسالة طويلة
+                } else {
+                    document.getElementById('signature').classList.add('show');
+                    screen3.scrollTop = screen3.scrollHeight;
+                }
+            }
+            typeChar();
+        }
+
+        function toggleSound() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('soundToggle');
+            if (music.paused) {
+                music.play();
+                btn.textContent = "🔊";
+            } else {
+                music.pause();
+                btn.textContent = "🔇";
+            }
+        }
+    </script>
+</body>
+</html>
